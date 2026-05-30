@@ -3,7 +3,7 @@ import SwiftUI
 struct DynamicIslandContainer<Content: View>: View {
     let width: CGFloat
     let height: CGFloat
-    let topCornerRadius: CGFloat
+    let topFlare: CGFloat
     let bottomCornerRadius: CGFloat
     let expansionProgress: CGFloat
     let isHovered: Bool
@@ -12,7 +12,7 @@ struct DynamicIslandContainer<Content: View>: View {
 
     private var clipShape: NotchClipShape {
         NotchClipShape(
-            topCornerRadius: topCornerRadius,
+            topFlare: topFlare,
             bottomCornerRadius: bottomCornerRadius
         )
     }
@@ -48,6 +48,7 @@ struct DynamicIslandContainer<Content: View>: View {
             content()
         }
         .frame(width: width, height: height, alignment: .top)
+        .clipped()
         .background(DesignTokens.background)
         .background {
             clipShape

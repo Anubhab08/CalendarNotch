@@ -26,7 +26,7 @@ struct NotchView: View {
             DynamicIslandContainer(
                 width: viewModel.visualWidth,
                 height: viewModel.visualHeight,
-                topCornerRadius: viewModel.topCornerRadius,
+                topFlare: viewModel.topFlare,
                 bottomCornerRadius: viewModel.bottomCornerRadius,
                 expansionProgress: viewModel.expansionProgress,
                 isHovered: viewModel.isHovered,
@@ -90,45 +90,45 @@ struct NotchView: View {
     }
 
     private var expandedContent: some View {
-        HStack(spacing: 0) {
-            NowPlayingMiniPlayerView(nowPlaying: nowPlaying)
-                .frame(width: DesignTokens.spotifyColumnWidth)
+        GeometryReader { geometry in
+            let safeTop = DesignTokens.expandedContentTopInset
+            let musicWidth = DesignTokens.musicColumnWidth(for: geometry.size.width)
+            let calendarWidth = geometry.size.width - musicWidth
+            HStack(alignment: .top, spacing: 0) {
+                NowPlayingMiniPlayerView(nowPlaying: nowPlaying)
+                    .frame(width: musicWidth)
+                    .padding(.top, safeTop)
 
-            VStack(spacing: 2) {
-                ExpandedNotchSideHeaderView(
-                    selectedDate: viewModel.selectedDate,
-                    displayMonth: viewModel.displayMonth
-                )
-                .padding(.top, DesignTokens.heroCollapseTopExtension)
-                .contentShape(Rectangle())
-                .background(
-                    GeometryReader { geometry in
-                        Color.clear.preference(
-                            key: HeroFrameKey.self,
-                            value: geometry.frame(in: .named("notchRoot"))
-                        )
-                    }
-                )
-                .onTapGesture {
-                    viewModel.collapseFromHeroTap()
+                VStack(spacing: 0) {
+                    ExpandedNotchHeaderBand(
+                        selectedDate: viewModel.selectedDate,
+                        onCollapse: viewModel.collapseFromHeroTap
+                    )
+                    .background(
+                        GeometryReader { geo in
+                            Color.clear.preference(
+                                key: HeroFrameKey.self,
+                                value: geo.frame(in: .named("notchRoot"))
+                            )
+                        }
+                    )
+
+                    DualMonthView(
+                        viewModel: viewModel,
+                        onSelectDate: viewModel.selectDate,
+                        onPrevious: viewModel.previousMonth,
+                        onNext: viewModel.nextMonth
+                    )
                 }
-
-                CalendarNavigationView(
-                    onPrevious: viewModel.previousMonth,
-                    onNext: viewModel.nextMonth
-                )
-                .padding(.horizontal, 16)
-
-                DualMonthView(viewModel: viewModel) { date in
-                    viewModel.selectDate(date)
-                }
-                .frame(height: DesignTokens.expandedCalendarHeight)
-
-                Spacer(minLength: 0)
+                .frame(width: calendarWidth, alignment: .top)
+                .padding(.top, safeTop)
+                .padding(.bottom, DesignTokens.expandedBottomPadding)
+                .clipped()
             }
+            .frame(height: geometry.size.height, alignment: .top)
+            .clipped()
         }
         .opacity(viewModel.contentOpacity)
-        .scaleEffect(viewModel.contentScale, anchor: .top)
     }
 
     private var collapsedDayNumber: String {

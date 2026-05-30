@@ -7,24 +7,33 @@ struct MonthGridView: View {
     let onSelectDate: (Date) -> Void
 
     private let calendar = Calendar.current
-    private let weekdaySymbols = Calendar.current.shortWeekdaySymbols
+    private let columnCount = 7
+    private let rowCount = DesignTokens.calendarRowCount
+    private let gridSpacing = DesignTokens.calendarGridSpacing
+
+    private var orderedWeekdaySymbols: [String] {
+        let symbols = calendar.shortWeekdaySymbols
+        let startIndex = calendar.firstWeekday - 1
+        return (0..<columnCount).map { symbols[(startIndex + $0) % columnCount].uppercased() }
+    }
+
+    private var cellSize: CGFloat { DesignTokens.cellSize }
 
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: gridSpacing) {
             if showsHeader {
                 monthHeader
             }
 
-            HStack(spacing: 0) {
-                ForEach(weekdaySymbols, id: \.self) { symbol in
-                    Text(symbol.uppercased())
-                        .font(DesignTokens.mono(8))
-                        .foregroundStyle(DesignTokens.textSecondary)
-                        .frame(maxWidth: .infinity)
-                }
-            }
+            weekdayHeaderRow
 
-            LazyVGrid(columns: Array(repeating: GridItem(.fixed(DesignTokens.cellSize), spacing: 2), count: 7), spacing: 2) {
+            LazyVGrid(
+                columns: Array(
+                    repeating: GridItem(.flexible(minimum: 0), spacing: gridSpacing),
+                    count: columnCount
+                ),
+                spacing: gridSpacing
+            ) {
                 ForEach(daysInGrid, id: \.self) { date in
                     let day = calendar.component(.day, from: date)
                     let isCurrentMonth = calendar.isDate(date, equalTo: month, toGranularity: .month)
@@ -38,20 +47,36 @@ struct MonthGridView: View {
                         isCurrentMonth: isCurrentMonth,
                         onSelect: { onSelectDate(date) }
                     )
+                    .frame(height: cellSize)
                 }
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var weekdayHeaderRow: some View {
+        HStack(spacing: gridSpacing) {
+            ForEach(orderedWeekdaySymbols, id: \.self) { symbol in
+                Text(symbol)
+                    .font(DesignTokens.mono(7))
+                    .foregroundStyle(DesignTokens.textSecondary)
+                    .frame(maxWidth: .infinity)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+            }
+        }
+        .frame(height: 12)
     }
 
     private var monthHeader: some View {
         HStack {
             Text(monthTitle)
-                .font(DesignTokens.mono(13))
+                .font(DesignTokens.mono(11))
                 .foregroundStyle(DesignTokens.textPrimary)
                 .textCase(.uppercase)
             Spacer()
             Text(yearTitle)
-                .font(DesignTokens.mono(13))
+                .font(DesignTokens.mono(11))
                 .foregroundStyle(DesignTokens.textSecondary)
         }
     }
@@ -69,14 +94,20 @@ struct MonthGridView: View {
     }
 
     private var daysInGrid: [Date] {
-        guard let monthInterval = calendar.dateInterval(of: .month, for: month),
-              let firstWeekday = calendar.dateInterval(of: .weekOfMonth, for: monthInterval.start)?.start else {
+        guard let monthStart = calendar.date(from: calendar.dateComponents([.year, .month], from: month)) else {
+            return []
+        }
+
+        let weekday = calendar.component(.weekday, from: monthStart)
+        let leadingDays = (weekday - calendar.firstWeekday + columnCount) % columnCount
+
+        guard let gridStart = calendar.date(byAdding: .day, value: -leadingDays, to: monthStart) else {
             return []
         }
 
         var dates: [Date] = []
-        var current = firstWeekday
-        while dates.count < 42 {
+        var current = gridStart
+        for _ in 0..<(columnCount * rowCount) {
             dates.append(current)
             guard let next = calendar.date(byAdding: .day, value: 1, to: current) else { break }
             current = next

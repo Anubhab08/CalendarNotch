@@ -17,19 +17,21 @@
 		3264FF99213E903049AA1837 /* MonthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BBFFBBD01E2AFB0503F8024 /* MonthView.swift */; };
 		3654DF5E78C5CCABB2370115 /* EventEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB0D1C909A6AE56B52F71714 /* EventEditorView.swift */; };
 		39C720FD4478CCF491013CF8 /* NotchShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7B74A3C41A3BE484FC5CC1F /* NotchShape.swift */; };
+		3E0F96800A3BEBF134821BC0 /* MusicPlayerBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DC2194CA7630C3564FB372D /* MusicPlayerBackgroundView.swift */; };
 		48289CDCDD0C28E2D773882E /* NativeMonthCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C89696904F9CF5887FBAD9FD /* NativeMonthCalendarView.swift */; };
-		4F95A6AD21B0B202A66DF69E /* CalendarNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA0B51B3494133545C9D993F /* CalendarNavigationView.swift */; };
 		50BE8CB051ED75399E6B7B3C /* RecurrenceRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4078C97A2665101A8087FF6 /* RecurrenceRule.swift */; };
+		576D0BEC9CDD399A9483F272 /* ExpandedNotchHeaderBand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E40D903DEBF573378D3B6C0 /* ExpandedNotchHeaderBand.swift */; };
 		584A2FA577F7A4F8AE58228D /* EventManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 839777AD724B2C9E2D8ECF4A /* EventManager.swift */; };
 		5951F65766AACCD6023BB431 /* DynamicIslandContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C06B2AB897B13A6AE7B81B /* DynamicIslandContainer.swift */; };
 		59646A3194563F9AF6814F6B /* NotchWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8770D3112811E44F787C037D /* NotchWindowController.swift */; };
-		6EF3A577B2453E6158544ED8 /* ExpandedNotchSideHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB2E9EB6BB1CC3B5BA521C24 /* ExpandedNotchSideHeaderView.swift */; };
 		704E18D81A660FBC22A94B2A /* DayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6918C1650CC96CC47DBD58A /* DayView.swift */; };
 		74F1520C4F0ECDE4654C3CA7 /* CalendarWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9186862E318A5733FADB3382 /* CalendarWindowView.swift */; };
 		77311F63A41ED1902AA69103 /* CollapsedLiveActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F87F40042CB502619A6DE55 /* CollapsedLiveActivityView.swift */; };
 		8076EF32DA86F0BD9FC95A24 /* NotchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CF271E7FAD20A873BEB3DFF /* NotchViewModel.swift */; };
 		92705BED00A35275E4BDC049 /* CalendarCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AB79F8908FDF7F286B686FE /* CalendarCellView.swift */; };
+		93AC15D630CF56EDB2529BD5 /* YouTubeMetadataResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFF61C2D05A6F77B3A4BDBAD /* YouTubeMetadataResolver.swift */; };
 		94BCD8B0122CF1B6C776715E /* NowPlayingMiniPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DA92002A2387DE25B249EC1 /* NowPlayingMiniPlayerView.swift */; };
+		9D9BBB1773C9CF2BF411007E /* BrowserNowPlayingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B54B27BDD5BC2B06C1D7681 /* BrowserNowPlayingProvider.swift */; };
 		9E62B785F7ACA1531C2AA081 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A8BC5373CC1DB09742981AC /* Color+Hex.swift */; };
 		9F44E06767915D2FA4DF37C3 /* CalendarSidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 829A78CBE3A6C5945D9BEBD1 /* CalendarSidebarView.swift */; };
 		A3D927CE1A91C8509BCE550E /* CalendarWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 036098A10F0752327AB37B5E /* CalendarWindowController.swift */; };
@@ -55,6 +57,7 @@
 		036098A10F0752327AB37B5E /* CalendarWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWindowController.swift; sourceTree = "<group>"; };
 		0F49FFFBD7001DDE38BB214E /* NotchGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchGeometry.swift; sourceTree = "<group>"; };
 		1AB79F8908FDF7F286B686FE /* CalendarCellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarCellView.swift; sourceTree = "<group>"; };
+		1B54B27BDD5BC2B06C1D7681 /* BrowserNowPlayingProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserNowPlayingProvider.swift; sourceTree = "<group>"; };
 		1BBFFBBD01E2AFB0503F8024 /* MonthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthView.swift; sourceTree = "<group>"; };
 		1F87F40042CB502619A6DE55 /* CollapsedLiveActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollapsedLiveActivityView.swift; sourceTree = "<group>"; };
 		2B3F421A48AF3B85B4965DD7 /* GeistPixel-Square.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GeistPixel-Square.otf"; sourceTree = "<group>"; };
@@ -62,6 +65,7 @@
 		2CF271E7FAD20A873BEB3DFF /* NotchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchViewModel.swift; sourceTree = "<group>"; };
 		30A629B0BE5B8EB971A5C1A8 /* FontRegistration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontRegistration.swift; sourceTree = "<group>"; };
 		3D1B67F23932780B4DEE2F1E /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
+		3DC2194CA7630C3564FB372D /* MusicPlayerBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicPlayerBackgroundView.swift; sourceTree = "<group>"; };
 		444696D77E038570844A525C /* CalendarEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarEvent.swift; sourceTree = "<group>"; };
 		4AB2E5106E1EC557C5495045 /* GeistMono-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GeistMono-Medium.otf"; sourceTree = "<group>"; };
 		4D9D3F9BD9E981204AFD5E24 /* HeroDateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroDateView.swift; sourceTree = "<group>"; };
@@ -80,17 +84,17 @@
 		982D23A9AF1CFDDFA8E3DB70 /* NotchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchView.swift; sourceTree = "<group>"; };
 		98F7E9DD520D7E5B7E2E4C3E /* CalendarViewMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarViewMode.swift; sourceTree = "<group>"; };
 		9E25320CF96A84D3A5A40653 /* CalendarNotchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarNotchApp.swift; sourceTree = "<group>"; };
+		9E40D903DEBF573378D3B6C0 /* ExpandedNotchHeaderBand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpandedNotchHeaderBand.swift; sourceTree = "<group>"; };
 		A3558A294831CCE759264AD7 /* NowPlayingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingService.swift; sourceTree = "<group>"; };
 		A4078C97A2665101A8087FF6 /* RecurrenceRule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecurrenceRule.swift; sourceTree = "<group>"; };
 		A6918C1650CC96CC47DBD58A /* DayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayView.swift; sourceTree = "<group>"; };
 		ADDC8295DD4208765C931726 /* DottedBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DottedBackgroundView.swift; sourceTree = "<group>"; };
 		B1C06B2AB897B13A6AE7B81B /* DynamicIslandContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DynamicIslandContainer.swift; sourceTree = "<group>"; };
-		BB2E9EB6BB1CC3B5BA521C24 /* ExpandedNotchSideHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpandedNotchSideHeaderView.swift; sourceTree = "<group>"; };
+		BFF61C2D05A6F77B3A4BDBAD /* YouTubeMetadataResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeMetadataResolver.swift; sourceTree = "<group>"; };
 		C82627A30D0C71B2CA445767 /* WeekView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekView.swift; sourceTree = "<group>"; };
 		C89696904F9CF5887FBAD9FD /* NativeMonthCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeMonthCalendarView.swift; sourceTree = "<group>"; };
 		CDCF9A2BE531F4C730A72F44 /* YearView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearView.swift; sourceTree = "<group>"; };
 		D228C24809FE432EECBB6335 /* GeistMono-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GeistMono-Regular.otf"; sourceTree = "<group>"; };
-		DA0B51B3494133545C9D993F /* CalendarNavigationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarNavigationView.swift; sourceTree = "<group>"; };
 		E7B74A3C41A3BE484FC5CC1F /* NotchShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchShape.swift; sourceTree = "<group>"; };
 		EB0D1C909A6AE56B52F71714 /* EventEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventEditorView.swift; sourceTree = "<group>"; };
 		F56DFF28FBA42EF2A1907EEC /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
@@ -108,12 +112,14 @@
 		0AE78516A8141BF2A59ABA4F /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				1B54B27BDD5BC2B06C1D7681 /* BrowserNowPlayingProvider.swift */,
 				839777AD724B2C9E2D8ECF4A /* EventManager.swift */,
 				51B6F6C3A1E0C81D076ECBF0 /* MediaKeyController.swift */,
 				0F49FFFBD7001DDE38BB214E /* NotchGeometry.swift */,
 				F56DFF28FBA42EF2A1907EEC /* NotificationService.swift */,
 				0158785D6022022DA57A2F9B /* NowPlayingProviders.swift */,
 				A3558A294831CCE759264AD7 /* NowPlayingService.swift */,
+				BFF61C2D05A6F77B3A4BDBAD /* YouTubeMetadataResolver.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -190,14 +196,14 @@
 			isa = PBXGroup;
 			children = (
 				1AB79F8908FDF7F286B686FE /* CalendarCellView.swift */,
-				DA0B51B3494133545C9D993F /* CalendarNavigationView.swift */,
 				1F87F40042CB502619A6DE55 /* CollapsedLiveActivityView.swift */,
 				ADDC8295DD4208765C931726 /* DottedBackgroundView.swift */,
 				5137602E78F477A23816E0C5 /* DualMonthView.swift */,
 				B1C06B2AB897B13A6AE7B81B /* DynamicIslandContainer.swift */,
-				BB2E9EB6BB1CC3B5BA521C24 /* ExpandedNotchSideHeaderView.swift */,
+				9E40D903DEBF573378D3B6C0 /* ExpandedNotchHeaderBand.swift */,
 				4D9D3F9BD9E981204AFD5E24 /* HeroDateView.swift */,
 				4EB42775DC8E1D3F98CA0F37 /* MonthGridView.swift */,
+				3DC2194CA7630C3564FB372D /* MusicPlayerBackgroundView.swift */,
 				8BC72D625305717FA79EBA36 /* NotchHoverTracker.swift */,
 				E7B74A3C41A3BE484FC5CC1F /* NotchShape.swift */,
 				982D23A9AF1CFDDFA8E3DB70 /* NotchView.swift */,
@@ -314,9 +320,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9D9BBB1773C9CF2BF411007E /* BrowserNowPlayingProvider.swift in Sources */,
 				92705BED00A35275E4BDC049 /* CalendarCellView.swift in Sources */,
 				CFEF3E34C3B9C84A211ED076 /* CalendarEvent.swift in Sources */,
-				4F95A6AD21B0B202A66DF69E /* CalendarNavigationView.swift in Sources */,
 				EB5347E55005BC920387778E /* CalendarNotchApp.swift in Sources */,
 				9F44E06767915D2FA4DF37C3 /* CalendarSidebarView.swift in Sources */,
 				20112369C50D9190D02968A9 /* CalendarViewMode.swift in Sources */,
@@ -332,12 +338,13 @@
 				5951F65766AACCD6023BB431 /* DynamicIslandContainer.swift in Sources */,
 				3654DF5E78C5CCABB2370115 /* EventEditorView.swift in Sources */,
 				584A2FA577F7A4F8AE58228D /* EventManager.swift in Sources */,
-				6EF3A577B2453E6158544ED8 /* ExpandedNotchSideHeaderView.swift in Sources */,
+				576D0BEC9CDD399A9483F272 /* ExpandedNotchHeaderBand.swift in Sources */,
 				1F3AA8E682C6ED68FC5E6CBC /* FontRegistration.swift in Sources */,
 				FBB56B92EAA2B3E094C20926 /* HeroDateView.swift in Sources */,
 				FB285A6E0C179D68E3829654 /* MediaKeyController.swift in Sources */,
 				00CCBF5746614A4F13785B4E /* MonthGridView.swift in Sources */,
 				3264FF99213E903049AA1837 /* MonthView.swift in Sources */,
+				3E0F96800A3BEBF134821BC0 /* MusicPlayerBackgroundView.swift in Sources */,
 				48289CDCDD0C28E2D773882E /* NativeMonthCalendarView.swift in Sources */,
 				DC29BC40F5398B7BB7EA7B8A /* NotchGeometry.swift in Sources */,
 				D2272D08413C4A61EFFB2D7A /* NotchHoverTracker.swift in Sources */,
@@ -352,6 +359,7 @@
 				50BE8CB051ED75399E6B7B3C /* RecurrenceRule.swift in Sources */,
 				B606C0C580F0B118AA391946 /* WeekView.swift in Sources */,
 				0ECAC9F34FA5D7FDB04D2CB2 /* YearView.swift in Sources */,
+				93AC15D630CF56EDB2529BD5 /* YouTubeMetadataResolver.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

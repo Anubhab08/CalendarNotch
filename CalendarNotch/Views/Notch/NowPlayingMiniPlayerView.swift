@@ -4,35 +4,27 @@ struct NowPlayingMiniPlayerView: View {
     @ObservedObject var nowPlaying: NowPlayingService
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 6) {
-                Circle()
-                    .fill(nowPlaying.state.isPlaying ? DesignTokens.accent : DesignTokens.textMuted)
-                    .frame(width: 6, height: 6)
-                Text(nowPlaying.state.sourceLabel)
-                    .font(DesignTokens.geistMono(9, weight: .medium))
-                    .foregroundStyle(DesignTokens.accent)
-                    .tracking(1.2)
-            }
-
+        VStack(spacing: 8) {
             artwork
 
-            VStack(alignment: .leading, spacing: 3) {
-                MarqueeText(
-                    text: nowPlaying.state.title,
-                    font: DesignTokens.geistMono(11, weight: .medium),
-                    color: DesignTokens.textPrimary
-                )
+            sourcePill
 
-                MarqueeText(
-                    text: nowPlaying.state.artist,
-                    font: DesignTokens.geistMono(10),
-                    color: DesignTokens.textSecondary
-                )
-            }
+            MarqueeText(
+                text: nowPlaying.state.title,
+                font: DesignTokens.geistMono(11, weight: .medium),
+                color: DesignTokens.textPrimary
+            )
+            .frame(maxWidth: .infinity)
+
+            MarqueeText(
+                text: nowPlaying.state.artist,
+                font: DesignTokens.geistMono(9),
+                color: DesignTokens.textSecondary
+            )
+            .frame(maxWidth: .infinity)
 
             if nowPlaying.state.hasActiveSession {
-                HStack(spacing: 14) {
+                HStack(spacing: 12) {
                     transportButton(icon: "backward.fill", action: nowPlaying.previousTrack)
                     transportButton(
                         icon: nowPlaying.state.isPlaying ? "pause.fill" : "play.fill",
@@ -41,23 +33,37 @@ struct NowPlayingMiniPlayerView: View {
                     )
                     transportButton(icon: "forward.fill", action: nowPlaying.nextTrack)
                 }
-                .frame(maxWidth: .infinity)
+                .padding(.top, 2)
             } else {
                 Text("Play something on your Mac")
-                    .font(DesignTokens.geistMono(10))
+                    .font(DesignTokens.geistMono(8))
                     .foregroundStyle(DesignTokens.textMuted)
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 2)
             }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, DesignTokens.panelPadding)
+        .frame(maxWidth: .infinity, alignment: .top)
+        .background {
+            MusicPlayerBackgroundView()
+        }
+    }
 
-            Spacer(minLength: 0)
+    private var sourcePill: some View {
+        HStack(spacing: 5) {
+            Circle()
+                .fill(nowPlaying.state.isPlaying ? DesignTokens.accent : DesignTokens.textMuted)
+                .frame(width: 5, height: 5)
+            Text(nowPlaying.state.sourceLabel)
+                .font(DesignTokens.geistMono(8, weight: .medium))
+                .foregroundStyle(DesignTokens.accent.opacity(0.95))
+                .tracking(0.8)
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(DesignTokens.surface.opacity(0.6))
-        .overlay(alignment: .trailing) {
-            Rectangle()
-                .fill(DesignTokens.border)
-                .frame(width: 1)
-        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 3)
+        .background(DesignTokens.background.opacity(0.35))
+        .clipShape(Capsule())
     }
 
     @ViewBuilder
@@ -80,20 +86,20 @@ struct NowPlayingMiniPlayerView: View {
                 artworkPlaceholder
             }
         }
-        .frame(width: 96, height: 96)
+        .frame(width: DesignTokens.musicArtSize, height: DesignTokens.musicArtSize)
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .strokeBorder(DesignTokens.border, lineWidth: 1)
+                .strokeBorder(DesignTokens.accent.opacity(0.25), lineWidth: 1)
         }
-        .shadow(color: .black.opacity(0.35), radius: 8, y: 4)
+        .shadow(color: DesignTokens.accent.opacity(0.15), radius: 8, y: 4)
     }
 
     private var artworkPlaceholder: some View {
         ZStack {
             DesignTokens.hoverBackground
-            Image(systemName: "music.note")
-                .font(.system(size: 24, weight: .light))
+            Image(systemName: "play.rectangle.fill")
+                .font(.system(size: 22, weight: .light))
                 .foregroundStyle(DesignTokens.textMuted)
         }
     }
@@ -101,16 +107,11 @@ struct NowPlayingMiniPlayerView: View {
     private func transportButton(icon: String, action: @escaping () -> Void, prominent: Bool = false) -> some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: prominent ? 13 : 11, weight: .semibold))
+                .font(.system(size: prominent ? 12 : 10, weight: .semibold))
                 .foregroundStyle(prominent ? DesignTokens.accent : DesignTokens.textSecondary)
                 .frame(width: 28, height: 28)
-                .background(prominent ? DesignTokens.selectedBackground : .clear)
+                .background(prominent ? DesignTokens.background.opacity(0.45) : .clear)
                 .clipShape(Circle())
-                .overlay {
-                    if prominent {
-                        Circle().strokeBorder(DesignTokens.accent.opacity(0.35), lineWidth: 1)
-                    }
-                }
         }
         .buttonStyle(.plain)
     }
@@ -159,14 +160,15 @@ struct MarqueeText: View {
                         .font(font)
                         .foregroundStyle(color)
                         .lineLimit(1)
+                        .frame(maxWidth: .infinity, alignment: .center)
                         .background(widthReader)
                         .onAppear { containerWidth = geometry.size.width }
                 }
             }
-            .frame(width: geometry.size.width, alignment: .leading)
+            .frame(width: geometry.size.width, alignment: .center)
             .clipped()
         }
-        .frame(height: 14)
+        .frame(height: 13)
     }
 
     private var widthReader: some View {

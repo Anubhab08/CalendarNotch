@@ -39,8 +39,8 @@ final class NotchViewModel: ObservableObject {
         return collapsed + (expanded - collapsed) * clampedProgress
     }
 
-    var topCornerRadius: CGFloat {
-        DesignTokens.notchNookTopRadius(progress: clampedProgress)
+    var topFlare: CGFloat {
+        DesignTokens.notchNookTopFlare(progress: clampedProgress)
     }
 
     var bottomCornerRadius: CGFloat {
@@ -52,7 +52,7 @@ final class NotchViewModel: ObservableObject {
     }
 
     var contentScale: CGFloat {
-        0.92 + 0.08 * clampedProgress
+        1.0
     }
 
     /// Hero tap target extended upward under the physical notch.

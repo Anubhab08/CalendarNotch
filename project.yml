@@ -20,6 +20,7 @@ targets:
       path: CalendarNotch/Info.plist
       properties:
         LSUIElement: true
+        NSAppleEventsUsageDescription: CalendarNotch reads the current song from Spotify or Music to show now playing in the notch.
     entitlements:
       path: CalendarNotch/CalendarNotch.entitlements
     settings:

@@ -4,6 +4,8 @@ struct NotchGeometry {
     let notchWidth: CGFloat
     let hoverExpandedWidth: CGFloat
     let menuBarHeight: CGFloat
+    /// Height of the physical camera notch cutout from the top edge.
+    let safeAreaTop: CGFloat
     let centerX: CGFloat
     let screenTopY: CGFloat
     let hasNotch: Bool
@@ -16,6 +18,7 @@ struct NotchGeometry {
                 notchWidth: 0,
                 hoverExpandedWidth: 0,
                 menuBarHeight: 0,
+                safeAreaTop: 0,
                 centerX: 0,
                 screenTopY: 0,
                 hasNotch: false
@@ -24,6 +27,7 @@ struct NotchGeometry {
 
         let frame = screen.frame
         let menuBarHeight = max(frame.maxY - screen.visibleFrame.maxY, 32)
+        let safeAreaTop = max(screen.safeAreaInsets.top, menuBarHeight > 0 ? menuBarHeight - 6 : 28)
         let hasNotch = screen.safeAreaInsets.top > 0
 
         let leftArea = screen.auxiliaryTopLeftArea
@@ -36,6 +40,7 @@ struct NotchGeometry {
                 notchWidth: 0,
                 hoverExpandedWidth: max(frame.width, 1),
                 menuBarHeight: menuBarHeight,
+                safeAreaTop: safeAreaTop,
                 centerX: frame.midX,
                 screenTopY: frame.maxY,
                 hasNotch: false
@@ -50,6 +55,7 @@ struct NotchGeometry {
             notchWidth: width,
             hoverExpandedWidth: hoverWidth,
             menuBarHeight: menuBarHeight,
+            safeAreaTop: safeAreaTop,
             centerX: notchCenterX,
             screenTopY: frame.maxY,
             hasNotch: true

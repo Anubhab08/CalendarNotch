@@ -20,5 +20,7 @@
 	<string>1</string>
 	<key>LSUIElement</key>
 	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>CalendarNotch reads the current song from Spotify or Music to show now playing in the notch.</string>
 </dict>
 </plist>

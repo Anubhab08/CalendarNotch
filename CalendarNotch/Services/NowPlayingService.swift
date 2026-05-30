@@ -10,7 +10,15 @@ final class NowPlayingService: ObservableObject {
 
     private var pollTimer: Timer?
     private var musicObserver: NSObjectProtocol?
+    private var spotifyObserver: NSObjectProtocol?
     private var workspaceObserver: NSObjectProtocol?
+    private var terminationObserver: NSObjectProtocol?
+
+    private static let browserBundleIDs: Set<String> = [
+        "com.openai.atlas",
+        "com.google.Chrome",
+        "com.apple.Safari"
+    ]
 
     private init() {}
 
@@ -39,10 +47,10 @@ final class NowPlayingService: ObservableObject {
     func togglePlayPause() {
         switch state.source {
         case .spotify:
-            NowPlayingScriptRunner.runString("tell application \"Spotify\" to playpause")
+            NowPlayingScriptRunner.runString("tell application id \"com.spotify.client\" to playpause")
         case .music:
-            NowPlayingScriptRunner.runString("tell application \"Music\" to playpause")
-        case .system, .none:
+            NowPlayingScriptRunner.runString("tell application id \"com.apple.Music\" to playpause")
+        case .browser, .system, .none:
             MediaKeyController.playPause()
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { self.refresh() }
@@ -51,10 +59,10 @@ final class NowPlayingService: ObservableObject {
     func nextTrack() {
         switch state.source {
         case .spotify:
-            NowPlayingScriptRunner.runString("tell application \"Spotify\" to next track")
+            NowPlayingScriptRunner.runString("tell application id \"com.spotify.client\" to next track")
         case .music:
-            NowPlayingScriptRunner.runString("tell application \"Music\" to next track")
-        case .system, .none:
+            NowPlayingScriptRunner.runString("tell application id \"com.apple.Music\" to next track")
+        case .browser, .system, .none:
             MediaKeyController.nextTrack()
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { self.refresh() }
@@ -63,10 +71,10 @@ final class NowPlayingService: ObservableObject {
     func previousTrack() {
         switch state.source {
         case .spotify:
-            NowPlayingScriptRunner.runString("tell application \"Spotify\" to previous track")
+            NowPlayingScriptRunner.runString("tell application id \"com.spotify.client\" to previous track")
         case .music:
-            NowPlayingScriptRunner.runString("tell application \"Music\" to previous track")
-        case .system, .none:
+            NowPlayingScriptRunner.runString("tell application id \"com.apple.Music\" to previous track")
+        case .browser, .system, .none:
             MediaKeyController.previousTrack()
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { self.refresh() }
@@ -78,6 +86,11 @@ final class NowPlayingService: ObservableObject {
             NSWorkspace.shared.open(URL(string: "spotify:")!)
         case .music:
             NSWorkspace.shared.open(URL(string: "music:")!)
+        case .browser:
+            if !state.browserBundleID.isEmpty,
+               let app = NSRunningApplication.runningApplications(withBundleIdentifier: state.browserBundleID).first {
+                app.activate()
+            }
         case .system, .none:
             break
         }
@@ -88,6 +101,15 @@ final class NowPlayingService: ObservableObject {
 
         musicObserver = DistributedNotificationCenter.default().addObserver(
             forName: NSNotification.Name("com.apple.Music.playerInfo"),
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            MusicPlayerInfoCache.update(from: notification)
+            self?.refresh()
+        }
+
+        spotifyObserver = DistributedNotificationCenter.default().addObserver(
+            forName: NSNotification.Name("com.spotify.client.PlaybackStateChanged"),
             object: nil,
             queue: .main
         ) { [weak self] _ in
@@ -101,6 +123,21 @@ final class NowPlayingService: ObservableObject {
         ) { [weak self] _ in
             self?.refresh()
         }
+
+        terminationObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didTerminateApplicationNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            guard let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
+                  let bundleID = app.bundleIdentifier else { return }
+            if bundleID == "com.apple.Music" {
+                MusicPlayerInfoCache.clear()
+            }
+            if bundleID == "com.spotify.client" || Self.browserBundleIDs.contains(bundleID) {
+                self?.refresh()
+            }
+        }
     }
 
     private func unregisterObservers() {
@@ -108,9 +145,17 @@ final class NowPlayingService: ObservableObject {
             DistributedNotificationCenter.default().removeObserver(musicObserver)
             self.musicObserver = nil
         }
+        if let spotifyObserver {
+            DistributedNotificationCenter.default().removeObserver(spotifyObserver)
+            self.spotifyObserver = nil
+        }
         if let workspaceObserver {
             NSWorkspace.shared.notificationCenter.removeObserver(workspaceObserver)
             self.workspaceObserver = nil
+        }
+        if let terminationObserver {
+            NSWorkspace.shared.notificationCenter.removeObserver(terminationObserver)
+            self.terminationObserver = nil
         }
     }
 }

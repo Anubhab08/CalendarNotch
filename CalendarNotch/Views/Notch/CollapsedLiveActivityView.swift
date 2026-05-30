@@ -8,51 +8,54 @@ struct CollapsedLiveActivityView: View {
     @State private var glowPulse = false
 
     var body: some View {
-        ZStack {
-            if state.hasActiveSession {
-                HStack(spacing: 0) {
-                    flankingArtwork(alignment: .leading)
-                    Spacer(minLength: 0)
-                    flankingArtwork(alignment: .trailing)
-                }
-                .padding(.horizontal, 4)
-            }
-
-            HStack(spacing: 8) {
-                Text(dayNumber)
-                    .font(DesignTokens.geistMono(14, weight: .medium))
-                    .foregroundStyle(DesignTokens.textPrimary)
-
-                if state.isPlaying {
-                    equalizerBars
-                }
-
-                Spacer(minLength: 4)
-
+        VStack(spacing: 2) {
+            ZStack {
                 if state.hasActiveSession {
-                    Text(state.title)
-                        .font(DesignTokens.geistMono(9))
-                        .foregroundStyle(DesignTokens.textSecondary)
-                        .lineLimit(1)
-                        .frame(maxWidth: 72)
+                    HStack(spacing: 0) {
+                        flankingArtwork
+                        Spacer(minLength: 0)
+                        flankingArtwork
+                    }
+                    .padding(.horizontal, 4)
                 }
 
-                Text(monthAbbrev)
-                    .font(DesignTokens.geistMono(11))
-                    .foregroundStyle(DesignTokens.accent.opacity(0.9))
+                HStack(spacing: 8) {
+                    Text(dayNumber)
+                        .font(DesignTokens.geistMono(14, weight: .medium))
+                        .foregroundStyle(DesignTokens.textPrimary)
+
+                    if state.isPlaying {
+                        equalizerBars
+                    }
+
+                    Spacer(minLength: 4)
+
+                    Text(monthAbbrev)
+                        .font(DesignTokens.geistMono(11))
+                        .foregroundStyle(DesignTokens.accent.opacity(0.9))
+                }
+                .padding(.horizontal, 12)
             }
-            .padding(.horizontal, 12)
+
+            if state.isPlaying, state.hasActiveSession {
+                MarqueeText(
+                    text: state.title,
+                    font: DesignTokens.geistMono(8),
+                    color: DesignTokens.textMuted
+                )
+                .padding(.horizontal, 14)
+                .frame(maxWidth: .infinity)
+            }
         }
-        .padding(.top, DesignTokens.notchContentTopInset)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .padding(.bottom, DesignTokens.collapsedContentBottomInset)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
         .onAppear { glowPulse = state.isPlaying }
         .onChange(of: state.isPlaying) { _, playing in
             glowPulse = playing
         }
     }
 
-    @ViewBuilder
-    private func flankingArtwork(alignment: HorizontalAlignment) -> some View {
+    private var flankingArtwork: some View {
         artworkImage
             .frame(width: DesignTokens.liveActivityArtSize, height: DesignTokens.liveActivityArtSize)
             .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
@@ -62,7 +65,6 @@ struct CollapsedLiveActivityView: View {
             }
             .shadow(color: DesignTokens.accent.opacity(state.isPlaying && glowPulse ? 0.35 : 0), radius: 6)
             .opacity(state.isPlaying ? 1 : 0.75)
-            .animation(DesignTokens.hoverAnimation, value: state.isPlaying)
     }
 
     @ViewBuilder
