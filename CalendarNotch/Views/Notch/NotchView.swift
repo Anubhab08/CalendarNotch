@@ -16,7 +16,7 @@ private struct HeroFrameKey: PreferenceKey {
 
 struct NotchView: View {
     @ObservedObject var viewModel: NotchViewModel
-    @ObservedObject private var nowPlaying = NowPlayingService.shared
+    @ObservedObject private var focus = FocusModeService.shared
     @State private var today = Date()
 
     private let clockTimer = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
@@ -30,13 +30,22 @@ struct NotchView: View {
                 bottomCornerRadius: viewModel.bottomCornerRadius,
                 expansionProgress: viewModel.expansionProgress,
                 isHovered: viewModel.isHovered,
-                isLiveActivityPlaying: nowPlaying.state.isPlaying && viewModel.phase == .collapsed
+                isLiveActivityPlaying: false,
+                islandMotionKind: viewModel.islandMotionKind,
+                islandMotionToken: viewModel.islandMotionToken
             ) {
                 ZStack {
                     if viewModel.showsExpandedContent {
                         expandedContent
-                    } else {
+                            .opacity(focus.isEnabled && viewModel.phase == .collapsing ? 0 : 1)
+                    }
+
+                    if !viewModel.showsExpandedContent || (focus.isEnabled && viewModel.phase == .collapsing) {
                         collapsedContent
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                viewModel.expand()
+                            }
                     }
                 }
             }
@@ -48,13 +57,7 @@ struct NotchView: View {
                     )
                 }
             )
-            .contentShape(Rectangle())
             .onHover { viewModel.setHovered($0) }
-            .onTapGesture {
-                if viewModel.phase == .collapsed {
-                    viewModel.expand()
-                }
-            }
         }
         .coordinateSpace(name: "notchRoot")
         .frame(
@@ -68,35 +71,60 @@ struct NotchView: View {
         .onPreferenceChange(HeroFrameKey.self) { frame in
             viewModel.heroFrame = frame
         }
+        .onPreferenceChange(FocusPanelFrameKey.self) { frame in
+            viewModel.focusPanelFrame = frame
+            viewModel.refreshFocusControlRegions()
+        }
+        .onPreferenceChange(FocusControlRegionsKey.self) { regions in
+            viewModel.startStopRegion = regions.first(where: {
+                if case .startStop = $0.kind { return true }
+                return false
+            })
+            viewModel.refreshFocusControlRegions()
+        }
         .onChange(of: viewModel.expansionProgress) { _, progress in
             viewModel.syncPhase(with: progress)
         }
-        .onChange(of: nowPlaying.state.isPlaying) { _, playing in
-            viewModel.isLiveActivityPlaying = playing
-        }
         .onAppear {
-            viewModel.isLiveActivityPlaying = nowPlaying.state.isPlaying
+            viewModel.isFocusModeActive = focus.isEnabled
+            if focus.isEnabled {
+                viewModel.isHoverExpanded = false
+            }
+        }
+        .onChange(of: focus.isEnabled) { _, enabled in
+            viewModel.isFocusModeActive = enabled
+            if enabled {
+                viewModel.isHoverExpanded = false
+                if viewModel.isExpanded {
+                    viewModel.collapse()
+                }
+            }
         }
         .onReceive(clockTimer) { today = $0 }
         .background(ScrollWheelHandler(onScroll: handleScroll))
     }
 
     private var collapsedContent: some View {
-        CollapsedLiveActivityView(
-            state: nowPlaying.state,
-            dayNumber: collapsedDayNumber,
-            monthAbbrev: collapsedMonthAbbrev
-        )
+        Group {
+            if focus.isEnabled {
+                FocusModeCollapsedView(focus: focus)
+            } else {
+                CollapsedDateView(
+                    dayNumber: collapsedDayNumber,
+                    monthAbbrev: collapsedMonthAbbrev
+                )
+            }
+        }
     }
 
     private var expandedContent: some View {
         GeometryReader { geometry in
             let safeTop = DesignTokens.expandedContentTopInset
-            let musicWidth = DesignTokens.musicColumnWidth(for: geometry.size.width)
-            let calendarWidth = geometry.size.width - musicWidth
+            let timerWidth = DesignTokens.musicColumnWidth(for: geometry.size.width)
+            let calendarWidth = geometry.size.width - timerWidth
             HStack(alignment: .top, spacing: 0) {
-                NowPlayingMiniPlayerView(nowPlaying: nowPlaying)
-                    .frame(width: musicWidth)
+                FocusModePanelView(focus: focus)
+                    .frame(width: timerWidth)
                     .padding(.top, safeTop)
 
                 VStack(spacing: 0) {
@@ -129,6 +157,8 @@ struct NotchView: View {
             .clipped()
         }
         .opacity(viewModel.contentOpacity)
+        .scaleEffect(0.94 + 0.06 * viewModel.contentOpacity, anchor: .top)
+        .animation(DesignTokens.contentFade, value: viewModel.contentOpacity)
     }
 
     private var collapsedDayNumber: String {
@@ -148,6 +178,29 @@ struct NotchView: View {
         } else if delta < 0 {
             viewModel.previousMonth()
         }
+    }
+}
+
+private struct CollapsedDateView: View {
+    let dayNumber: String
+    let monthAbbrev: String
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(dayNumber)
+                .font(DesignTokens.geistMono(14, weight: .medium))
+                .foregroundStyle(DesignTokens.textPrimary)
+                .contentTransition(.numericText())
+
+            Spacer(minLength: 4)
+
+            Text(monthAbbrev)
+                .font(DesignTokens.geistMono(11))
+                .foregroundStyle(DesignTokens.accent.opacity(0.9))
+        }
+        .padding(.horizontal, 12)
+        .padding(.bottom, DesignTokens.collapsedContentBottomInset)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
     }
 }
 

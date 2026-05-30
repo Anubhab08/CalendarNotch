@@ -23,6 +23,10 @@ struct DualMonthView: View {
                 )
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .id(viewModel.displayMonth)
+                .transition(.asymmetric(
+                    insertion: .move(edge: .leading).combined(with: .opacity),
+                    removal: .move(edge: .trailing).combined(with: .opacity)
+                ))
 
                 MonthGridView(
                     month: secondMonth,
@@ -32,10 +36,15 @@ struct DualMonthView: View {
                 )
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .id(secondMonth)
+                .transition(.asymmetric(
+                    insertion: .move(edge: .trailing).combined(with: .opacity),
+                    removal: .move(edge: .leading).combined(with: .opacity)
+                ))
             }
         }
         .padding(.horizontal, DesignTokens.panelPadding)
         .fixedSize(horizontal: false, vertical: true)
+        .animation(DesignTokens.monthTransition, value: viewModel.displayMonth)
     }
 
     private var calendarNavRow: some View {
@@ -67,7 +76,7 @@ struct DualMonthView: View {
                 .background(DesignTokens.hoverBackground.opacity(0.6))
                 .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NotchBouncyButtonStyle())
     }
 
     private func monthLabel(_ date: Date) -> String {

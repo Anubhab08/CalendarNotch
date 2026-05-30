@@ -1,6 +1,5 @@
 import AppKit
 import Foundation
-import MediaPlayer
 
 enum NowPlayingSource: String, Equatable {
     case spotify
@@ -139,7 +138,8 @@ struct SpotifyNowPlayingProvider: NowPlayingProvider {
             set trackArtist to artist of current track
             set trackID to id of current track
             set artwork to artwork url of current track
-            set isPlaying to (player state as string) is "playing"
+            set playerState to (player state as string)
+            set isPlaying to playerState is "playing" or playerState is "Playing"
         end tell
 
         return isPlaying & "\(d)" & trackTitle & "\(d)" & trackArtist & "\(d)" & trackID & "\(d)" & artwork
@@ -195,7 +195,8 @@ struct MusicNowPlayingProvider: NowPlayingProvider {
             set trackTitle to name of current track
             set trackArtist to artist of current track
             set trackID to id of current track
-            set isPlaying to (player state as string) is "playing"
+            set playerState to (player state as string)
+            set isPlaying to playerState is "playing" or playerState is "Playing"
         end tell
 
         return isPlaying & "\(d)" & trackTitle & "\(d)" & trackArtist & "\(d)" & trackID
@@ -241,49 +242,14 @@ struct MusicNowPlayingProvider: NowPlayingProvider {
     }
 }
 
-// MARK: - System (MPNowPlayingInfoCenter)
-
-struct SystemNowPlayingProvider: NowPlayingProvider {
-    func fetch() -> NowPlayingState? {
-        let info = MPNowPlayingInfoCenter.default().nowPlayingInfo
-        guard let info else { return nil }
-
-        let title = info[MPMediaItemPropertyTitle] as? String
-        let artist = info[MPMediaItemPropertyArtist] as? String
-        guard let title, !title.isEmpty else { return nil }
-
-        let rate = info[MPNowPlayingInfoPropertyPlaybackRate] as? Double ?? 0
-        let persistentID = info[MPMediaItemPropertyPersistentID] as? NSNumber
-        let album = info[MPMediaItemPropertyAlbumTitle] as? String ?? ""
-        let trackID = "system:\(persistentID?.stringValue ?? title):\(album)"
-
-        var state = NowPlayingState(
-            source: .system,
-            isPlaying: rate > 0,
-            title: title,
-            artist: artist ?? "Unknown Artist",
-            trackID: trackID
-        )
-
-        if let artworkItem = info[MPMediaItemPropertyArtwork] as? MPMediaItemArtwork,
-           let image = artworkItem.image(at: CGSize(width: 200, height: 200)) {
-            state.artwork = NowPlayingArtworkCache.image(for: trackID, artwork: image)
-        } else {
-            state.artwork = NowPlayingArtworkCache.image(for: trackID, artwork: nil)
-        }
-
-        return state
-    }
-}
-
 // MARK: - Aggregator
 
 enum NowPlayingAggregator {
     private static let providers: [NowPlayingProvider] = [
+        MediaRemoteNowPlayingProvider(),
         SpotifyNowPlayingProvider(),
         MusicNowPlayingProvider(),
-        BrowserNowPlayingProvider(),
-        SystemNowPlayingProvider()
+        BrowserNowPlayingProvider()
     ]
 
     static func bestState() -> NowPlayingState {

@@ -45,18 +45,26 @@ enum DesignTokens {
 
     static let cellSize: CGFloat = 20
     static let musicArtSize: CGFloat = 68
+    static let focusMarioCollapsedSize: CGFloat = 20
+    static let focusMarioExpandedSize: CGFloat = 44
+    static let focusEnvironmentStripHeight: CGFloat = 52
+    static let focusEnvironmentCollapsedHeight: CGFloat = 18
+    static let focusEnvironmentCollapsedWidth: CGFloat = 44
+    static let focusDigitFontSize: CGFloat = 16
+    /// Extra width beyond hover-expanded when focus timer is active in collapsed state.
+    static let focusCollapsedExtraWidth: CGFloat = 56
     static let musicPlayerGradientTop = Color(hex: "#FF8A00").opacity(0.16)
     static let musicPlayerGradientBottom = Color(hex: "#1A0E00").opacity(0.35)
 
-    static let notchSpringDuration: TimeInterval = 0.52
-    static let notchCollapseDuration: TimeInterval = 0.40
-    static let hoverMotionDuration: TimeInterval = 0.34
+    static let notchSpringDuration: TimeInterval = 0.55
+    static let notchCollapseDuration: TimeInterval = 0.42
+    static let hoverMotionDuration: TimeInterval = 0.32
 
-    static let notchSpring = Animation.spring(response: 0.52, dampingFraction: 0.72)
-    static let notchCollapseSpring = Animation.spring(response: 0.40, dampingFraction: 0.86)
-    static let hoverAnimation = Animation.spring(response: 0.34, dampingFraction: 0.88)
-    static let contentFade = Animation.spring(response: 0.35, dampingFraction: 0.88)
-    static let monthTransition = Animation.spring(response: 0.38, dampingFraction: 0.90)
+    static let notchSpring = NotchAnimations.islandExpand
+    static let notchCollapseSpring = NotchAnimations.islandCollapse
+    static let hoverAnimation = NotchAnimations.hoverLift
+    static let contentFade = NotchAnimations.contentReveal
+    static let monthTransition = NotchAnimations.monthSlide
 
     static func geistMono(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
         let name: String

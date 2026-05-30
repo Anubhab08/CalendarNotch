@@ -133,7 +133,9 @@ final class NotchWindowController {
 
         localClickMonitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] event in
             let screenPoint = Self.screenPoint(for: event)
-            self?.handleOutsideInteraction(at: screenPoint)
+            DispatchQueue.main.async {
+                self?.handleOutsideInteraction(at: screenPoint)
+            }
             return event
         }
 
@@ -240,11 +242,48 @@ final class NotchHostingView: NSHostingView<AnyView> {
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 
+    override func mouseDown(with event: NSEvent) {
+        let point = event.locationInWindow
+
+        NSApp.activate(ignoringOtherApps: true)
+        window?.makeKeyAndOrderFront(nil)
+
+        if viewModel?.phase == .expanded, performFocusControlAction(at: point) {
+            return
+        }
+
+        super.mouseDown(with: event)
+    }
+
+    private func performFocusControlAction(at point: NSPoint) -> Bool {
+        guard let regions = viewModel?.focusControlRegions, !regions.isEmpty else {
+            return false
+        }
+
+        let focus = FocusModeService.shared
+        for region in regions where region.frame.insetBy(dx: -4, dy: -4).contains(point) {
+            switch region.kind {
+            case .duration(let minutes):
+                guard !focus.isRunning else { continue }
+                focus.setDuration(minutes)
+                return true
+            case .startStop:
+                if focus.isEnabled { focus.stop() } else { focus.start() }
+                return true
+            }
+        }
+        return false
+    }
+
     override var intrinsicContentSize: NSSize {
         NSSize(width: NSView.noIntrinsicMetric, height: NSView.noIntrinsicMetric)
     }
 
     override func hitTest(_ point: NSPoint) -> NSView? {
+        if viewModel?.phase == .expanded {
+            return super.hitTest(point)
+        }
+
         guard let pill = viewModel?.pillFrame, pill.width > 0, pill.height > 0 else {
             return super.hitTest(point)
         }

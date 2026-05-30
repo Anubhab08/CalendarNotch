@@ -34,6 +34,20 @@ final class NotificationService {
         )
     }
 
+    func notifyFocusComplete() {
+        let content = UNMutableNotificationContent()
+        content.title = "Focus session complete"
+        content.body = "Nice work — your focus timer finished."
+        content.sound = .default
+
+        let request = UNNotificationRequest(
+            identifier: "focus.session.complete",
+            content: content,
+            trigger: nil
+        )
+        UNUserNotificationCenter.current().add(request)
+    }
+
     private func formattedBody(for event: CalendarEvent) -> String {
         let formatter = DateFormatter()
         formatter.dateStyle = .medium

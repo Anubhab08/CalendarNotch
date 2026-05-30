@@ -19,8 +19,10 @@ struct BrowserNowPlayingProvider: NowPlayingProvider {
     }
 
     private static let targets: [BrowserTarget] = [
+        BrowserTarget(bundleID: "com.openai.atlas.web", label: "ATLAS", isChromium: true),
         BrowserTarget(bundleID: "com.openai.atlas", label: "ATLAS", isChromium: true),
         BrowserTarget(bundleID: "com.google.Chrome", label: "CHROME", isChromium: true),
+        BrowserTarget(bundleID: "com.microsoft.edgemac", label: "EDGE", isChromium: true),
         BrowserTarget(bundleID: "com.apple.Safari", label: "SAFARI", isChromium: false)
     ]
 
@@ -104,9 +106,10 @@ struct BrowserNowPlayingProvider: NowPlayingProvider {
         }
 
         let title = YouTubeMetadataResolver.cleanTitle(payload.title ?? "")
-        guard !title.isEmpty, payload.hasMedia == true || payload.playing == true else { return nil }
-
         let pageURL = payload.url ?? ""
+        let looksLikeYouTube = pageURL.contains("youtube.com") || pageURL.contains("youtu.be")
+        guard !title.isEmpty, payload.hasMedia == true || payload.playing == true || looksLikeYouTube else { return nil }
+
         let videoID = payload.videoId ?? YouTubeMetadataResolver.videoID(from: pageURL)
         let trackID = "browser:\(target.bundleID):\(videoID ?? title)"
         let artworkURL = YouTubeMetadataResolver.resolveArtworkURL(

@@ -17,7 +17,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.setActivationPolicy(.accessory)
         NotificationService.shared.requestAuthorization()
         NotchGeometry.shared = NotchGeometry.detect()
-        NowPlayingService.shared.startPolling()
+        FocusModeService.shared.startMonitoring()
         NotchWindowController.shared.show()
     }
 

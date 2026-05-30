@@ -65,4 +65,9 @@ struct NotchGeometry {
     func refresh() -> NotchGeometry {
         Self.detect()
     }
+
+    /// Collapsed width while focus mode is running — wider than hover for Mario + timer.
+    var focusCollapsedWidth: CGFloat {
+        hoverExpandedWidth + DesignTokens.focusCollapsedExtraWidth
+    }
 }

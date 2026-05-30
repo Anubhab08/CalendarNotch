@@ -64,6 +64,7 @@ struct NowPlayingMiniPlayerView: View {
         .padding(.vertical, 3)
         .background(DesignTokens.background.opacity(0.35))
         .clipShape(Capsule())
+        .animation(NotchAnimations.livePulse, value: nowPlaying.state.isPlaying)
     }
 
     @ViewBuilder
@@ -112,8 +113,9 @@ struct NowPlayingMiniPlayerView: View {
                 .frame(width: 28, height: 28)
                 .background(prominent ? DesignTokens.background.opacity(0.45) : .clear)
                 .clipShape(Circle())
+                .contentTransition(.symbolEffect(.replace))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(NotchBouncyButtonStyle())
     }
 }
 

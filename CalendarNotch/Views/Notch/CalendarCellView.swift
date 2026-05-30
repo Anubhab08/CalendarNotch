@@ -22,6 +22,9 @@ struct CalendarCellView: View {
                 )
         }
         .buttonStyle(.plain)
+        .scaleEffect(isSelected ? 1.06 : (isHovered ? 1.03 : 1))
+        .animation(NotchAnimations.tapJiggle, value: isSelected)
+        .animation(NotchAnimations.hoverLift, value: isHovered)
         .onHover { isHovered = $0 }
     }
 

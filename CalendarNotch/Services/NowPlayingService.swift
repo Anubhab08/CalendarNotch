@@ -16,7 +16,9 @@ final class NowPlayingService: ObservableObject {
 
     private static let browserBundleIDs: Set<String> = [
         "com.openai.atlas",
+        "com.openai.atlas.web",
         "com.google.Chrome",
+        "com.microsoft.edgemac",
         "com.apple.Safari"
     ]
 
@@ -51,7 +53,11 @@ final class NowPlayingService: ObservableObject {
         case .music:
             NowPlayingScriptRunner.runString("tell application id \"com.apple.Music\" to playpause")
         case .browser, .system, .none:
-            MediaKeyController.playPause()
+            if MediaRemoteBridge.isAvailable {
+                MediaRemoteBridge.togglePlayPause()
+            } else {
+                MediaKeyController.playPause()
+            }
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { self.refresh() }
     }
@@ -63,7 +69,11 @@ final class NowPlayingService: ObservableObject {
         case .music:
             NowPlayingScriptRunner.runString("tell application id \"com.apple.Music\" to next track")
         case .browser, .system, .none:
-            MediaKeyController.nextTrack()
+            if MediaRemoteBridge.isAvailable {
+                MediaRemoteBridge.nextTrack()
+            } else {
+                MediaKeyController.nextTrack()
+            }
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { self.refresh() }
     }
@@ -75,7 +85,11 @@ final class NowPlayingService: ObservableObject {
         case .music:
             NowPlayingScriptRunner.runString("tell application id \"com.apple.Music\" to previous track")
         case .browser, .system, .none:
-            MediaKeyController.previousTrack()
+            if MediaRemoteBridge.isAvailable {
+                MediaRemoteBridge.previousTrack()
+            } else {
+                MediaKeyController.previousTrack()
+            }
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { self.refresh() }
     }
@@ -91,13 +105,21 @@ final class NowPlayingService: ObservableObject {
                let app = NSRunningApplication.runningApplications(withBundleIdentifier: state.browserBundleID).first {
                 app.activate()
             }
-        case .system, .none:
+        case .system:
+            if !state.browserBundleID.isEmpty,
+               let app = NSRunningApplication.runningApplications(withBundleIdentifier: state.browserBundleID).first {
+                app.activate()
+            }
+        case .none:
             break
         }
     }
 
     private func registerObservers() {
         unregisterObservers()
+        MediaRemoteNotificationObserver.install { [weak self] in
+            self?.refresh()
+        }
 
         musicObserver = DistributedNotificationCenter.default().addObserver(
             forName: NSNotification.Name("com.apple.Music.playerInfo"),
@@ -141,6 +163,7 @@ final class NowPlayingService: ObservableObject {
     }
 
     private func unregisterObservers() {
+        MediaRemoteNotificationObserver.uninstall()
         if let musicObserver {
             DistributedNotificationCenter.default().removeObserver(musicObserver)
             self.musicObserver = nil

@@ -8,25 +8,34 @@
 
 /* Begin PBXBuildFile section */
 		00CCBF5746614A4F13785B4E /* MonthGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EB42775DC8E1D3F98CA0F37 /* MonthGridView.swift */; };
+		05854ED16583BC26ABB9E701 /* mario-environment-expanded.png in Resources */ = {isa = PBXBuildFile; fileRef = 27511276F098B6913A26EA62 /* mario-environment-expanded.png */; };
 		0D76AF59E0FCFF8BFE31CC09 /* NotchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 982D23A9AF1CFDDFA8E3DB70 /* NotchView.swift */; };
 		0ECAC9F34FA5D7FDB04D2CB2 /* YearView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDCF9A2BE531F4C730A72F44 /* YearView.swift */; };
 		1BF90919F9F3E838770FAF92 /* GeistMono-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = D228C24809FE432EECBB6335 /* GeistMono-Regular.otf */; };
 		1F3AA8E682C6ED68FC5E6CBC /* FontRegistration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30A629B0BE5B8EB971A5C1A8 /* FontRegistration.swift */; };
+		200691AE1E2BBF6AE00020A5 /* MarioEnvironmentScrollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E695E96B90DD63ABEAB9E072 /* MarioEnvironmentScrollView.swift */; };
 		20112369C50D9190D02968A9 /* CalendarViewMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F7E9DD520D7E5B7E2E4C3E /* CalendarViewMode.swift */; };
+		21BC9D459A5C57ED7A7CD21F /* mario-run.gif in Resources */ = {isa = PBXBuildFile; fileRef = 5348D4C224D545C9BBF2FBE9 /* mario-run.gif */; };
+		25AED4B4A3A68F548445AC27 /* MediaRemoteNotificationObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6737B4FA66A6CEDB12B6DA0B /* MediaRemoteNotificationObserver.swift */; };
+		271F62CE79776C3FDFCD019D /* FocusModeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F4FC930A4F1532F37A0AADC /* FocusModeService.swift */; };
 		2AF983931EBA91FA87A9051F /* NowPlayingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3558A294831CCE759264AD7 /* NowPlayingService.swift */; };
+		2B6CF971AB324DB83B49D29F /* mario-environment.png in Resources */ = {isa = PBXBuildFile; fileRef = E7AD6A2306A3C776268DB833 /* mario-environment.png */; };
 		3264FF99213E903049AA1837 /* MonthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BBFFBBD01E2AFB0503F8024 /* MonthView.swift */; };
 		3654DF5E78C5CCABB2370115 /* EventEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB0D1C909A6AE56B52F71714 /* EventEditorView.swift */; };
 		39C720FD4478CCF491013CF8 /* NotchShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7B74A3C41A3BE484FC5CC1F /* NotchShape.swift */; };
 		3E0F96800A3BEBF134821BC0 /* MusicPlayerBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DC2194CA7630C3564FB372D /* MusicPlayerBackgroundView.swift */; };
 		48289CDCDD0C28E2D773882E /* NativeMonthCalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C89696904F9CF5887FBAD9FD /* NativeMonthCalendarView.swift */; };
 		50BE8CB051ED75399E6B7B3C /* RecurrenceRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4078C97A2665101A8087FF6 /* RecurrenceRule.swift */; };
+		519BCA498718390AD0CF06C5 /* FocusModeCollapsedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 410052A15E242B2263A010E5 /* FocusModeCollapsedView.swift */; };
 		576D0BEC9CDD399A9483F272 /* ExpandedNotchHeaderBand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E40D903DEBF573378D3B6C0 /* ExpandedNotchHeaderBand.swift */; };
 		584A2FA577F7A4F8AE58228D /* EventManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 839777AD724B2C9E2D8ECF4A /* EventManager.swift */; };
 		5951F65766AACCD6023BB431 /* DynamicIslandContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C06B2AB897B13A6AE7B81B /* DynamicIslandContainer.swift */; };
 		59646A3194563F9AF6814F6B /* NotchWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8770D3112811E44F787C037D /* NotchWindowController.swift */; };
 		704E18D81A660FBC22A94B2A /* DayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6918C1650CC96CC47DBD58A /* DayView.swift */; };
 		74F1520C4F0ECDE4654C3CA7 /* CalendarWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9186862E318A5733FADB3382 /* CalendarWindowView.swift */; };
+		770633EA17CD8576BDF3CABD /* AnimatedMarioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A5C9D82A938DE59DC9CBA67 /* AnimatedMarioView.swift */; };
 		77311F63A41ED1902AA69103 /* CollapsedLiveActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F87F40042CB502619A6DE55 /* CollapsedLiveActivityView.swift */; };
+		787AA547EF5B38DD7C1AA853 /* MediaRemoteNowPlayingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7D3D71E5C7714B5CCFC639E /* MediaRemoteNowPlayingProvider.swift */; };
 		8076EF32DA86F0BD9FC95A24 /* NotchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CF271E7FAD20A873BEB3DFF /* NotchViewModel.swift */; };
 		92705BED00A35275E4BDC049 /* CalendarCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AB79F8908FDF7F286B686FE /* CalendarCellView.swift */; };
 		93AC15D630CF56EDB2529BD5 /* YouTubeMetadataResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFF61C2D05A6F77B3A4BDBAD /* YouTubeMetadataResolver.swift */; };
@@ -37,8 +46,10 @@
 		A3D927CE1A91C8509BCE550E /* CalendarWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 036098A10F0752327AB37B5E /* CalendarWindowController.swift */; };
 		A51F4A1CBA20874A16D5E64C /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56DFF28FBA42EF2A1907EEC /* NotificationService.swift */; };
 		A9353A32A1123C383E58EA61 /* DualMonthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5137602E78F477A23816E0C5 /* DualMonthView.swift */; };
+		AB654C1A7A583D5CCF954DAA /* FocusModePanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A7DC7421B55575B9F13F8B8 /* FocusModePanelView.swift */; };
 		B606C0C580F0B118AA391946 /* WeekView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C82627A30D0C71B2CA445767 /* WeekView.swift */; };
 		BF1A2846CEAB2C7CDC80440B /* DottedBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADDC8295DD4208765C931726 /* DottedBackgroundView.swift */; };
+		C6212139E28F4672A9852ACF /* NotchAnimations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9ABCF4E74767E35EC60645C3 /* NotchAnimations.swift */; };
 		CB18DD9315459BE41AD3D321 /* NowPlayingProviders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0158785D6022022DA57A2F9B /* NowPlayingProviders.swift */; };
 		CE4A5255D055600E5770507F /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D1B67F23932780B4DEE2F1E /* DesignTokens.swift */; };
 		CFEF3E34C3B9C84A211ED076 /* CalendarEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 444696D77E038570844A525C /* CalendarEvent.swift */; };
@@ -46,6 +57,7 @@
 		D5C5D3B201CD802FA329629F /* GeistMono-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = 4AB2E5106E1EC557C5495045 /* GeistMono-Medium.otf */; };
 		DC29BC40F5398B7BB7EA7B8A /* NotchGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F49FFFBD7001DDE38BB214E /* NotchGeometry.swift */; };
 		DE2B0FF7111F69CA34A90EB5 /* CalendarViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BCF4FB805F990A55BE27D5A /* CalendarViewModel.swift */; };
+		E7581BD350854A4621755CDE /* NotchPanelButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47C4C9D266A4F65478F3A6C8 /* NotchPanelButton.swift */; };
 		EB5347E55005BC920387778E /* CalendarNotchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E25320CF96A84D3A5A40653 /* CalendarNotchApp.swift */; };
 		EEC832E8318D3FF9B4FBC86C /* GeistPixel-Square.otf in Resources */ = {isa = PBXBuildFile; fileRef = 2B3F421A48AF3B85B4965DD7 /* GeistPixel-Square.otf */; };
 		FB285A6E0C179D68E3829654 /* MediaKeyController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B6F6C3A1E0C81D076ECBF0 /* MediaKeyController.swift */; };
@@ -60,21 +72,29 @@
 		1B54B27BDD5BC2B06C1D7681 /* BrowserNowPlayingProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserNowPlayingProvider.swift; sourceTree = "<group>"; };
 		1BBFFBBD01E2AFB0503F8024 /* MonthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthView.swift; sourceTree = "<group>"; };
 		1F87F40042CB502619A6DE55 /* CollapsedLiveActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollapsedLiveActivityView.swift; sourceTree = "<group>"; };
+		27511276F098B6913A26EA62 /* mario-environment-expanded.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "mario-environment-expanded.png"; sourceTree = "<group>"; };
 		2B3F421A48AF3B85B4965DD7 /* GeistPixel-Square.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GeistPixel-Square.otf"; sourceTree = "<group>"; };
 		2BCF4FB805F990A55BE27D5A /* CalendarViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarViewModel.swift; sourceTree = "<group>"; };
 		2CF271E7FAD20A873BEB3DFF /* NotchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchViewModel.swift; sourceTree = "<group>"; };
 		30A629B0BE5B8EB971A5C1A8 /* FontRegistration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontRegistration.swift; sourceTree = "<group>"; };
 		3D1B67F23932780B4DEE2F1E /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
 		3DC2194CA7630C3564FB372D /* MusicPlayerBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicPlayerBackgroundView.swift; sourceTree = "<group>"; };
+		3F4FC930A4F1532F37A0AADC /* FocusModeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusModeService.swift; sourceTree = "<group>"; };
+		410052A15E242B2263A010E5 /* FocusModeCollapsedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusModeCollapsedView.swift; sourceTree = "<group>"; };
 		444696D77E038570844A525C /* CalendarEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarEvent.swift; sourceTree = "<group>"; };
+		47C4C9D266A4F65478F3A6C8 /* NotchPanelButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchPanelButton.swift; sourceTree = "<group>"; };
 		4AB2E5106E1EC557C5495045 /* GeistMono-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GeistMono-Medium.otf"; sourceTree = "<group>"; };
 		4D9D3F9BD9E981204AFD5E24 /* HeroDateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroDateView.swift; sourceTree = "<group>"; };
 		4DA92002A2387DE25B249EC1 /* NowPlayingMiniPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingMiniPlayerView.swift; sourceTree = "<group>"; };
 		4EB42775DC8E1D3F98CA0F37 /* MonthGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthGridView.swift; sourceTree = "<group>"; };
 		5137602E78F477A23816E0C5 /* DualMonthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DualMonthView.swift; sourceTree = "<group>"; };
 		51B6F6C3A1E0C81D076ECBF0 /* MediaKeyController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaKeyController.swift; sourceTree = "<group>"; };
+		5348D4C224D545C9BBF2FBE9 /* mario-run.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = "mario-run.gif"; sourceTree = "<group>"; };
 		5BD00C9E60F60D7EEC568DD5 /* CalendarNotch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CalendarNotch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5CCACA3B936D408B6C1745A5 /* CalendarNotch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CalendarNotch.entitlements; sourceTree = "<group>"; };
+		6737B4FA66A6CEDB12B6DA0B /* MediaRemoteNotificationObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaRemoteNotificationObserver.swift; sourceTree = "<group>"; };
+		6A7DC7421B55575B9F13F8B8 /* FocusModePanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusModePanelView.swift; sourceTree = "<group>"; };
+		7A5C9D82A938DE59DC9CBA67 /* AnimatedMarioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedMarioView.swift; sourceTree = "<group>"; };
 		7A8BC5373CC1DB09742981AC /* Color+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Hex.swift"; sourceTree = "<group>"; };
 		829A78CBE3A6C5945D9BEBD1 /* CalendarSidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarSidebarView.swift; sourceTree = "<group>"; };
 		839777AD724B2C9E2D8ECF4A /* EventManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventManager.swift; sourceTree = "<group>"; };
@@ -83,6 +103,7 @@
 		9186862E318A5733FADB3382 /* CalendarWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWindowView.swift; sourceTree = "<group>"; };
 		982D23A9AF1CFDDFA8E3DB70 /* NotchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchView.swift; sourceTree = "<group>"; };
 		98F7E9DD520D7E5B7E2E4C3E /* CalendarViewMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarViewMode.swift; sourceTree = "<group>"; };
+		9ABCF4E74767E35EC60645C3 /* NotchAnimations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchAnimations.swift; sourceTree = "<group>"; };
 		9E25320CF96A84D3A5A40653 /* CalendarNotchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarNotchApp.swift; sourceTree = "<group>"; };
 		9E40D903DEBF573378D3B6C0 /* ExpandedNotchHeaderBand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpandedNotchHeaderBand.swift; sourceTree = "<group>"; };
 		A3558A294831CCE759264AD7 /* NowPlayingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingService.swift; sourceTree = "<group>"; };
@@ -95,7 +116,10 @@
 		C89696904F9CF5887FBAD9FD /* NativeMonthCalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeMonthCalendarView.swift; sourceTree = "<group>"; };
 		CDCF9A2BE531F4C730A72F44 /* YearView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YearView.swift; sourceTree = "<group>"; };
 		D228C24809FE432EECBB6335 /* GeistMono-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GeistMono-Regular.otf"; sourceTree = "<group>"; };
+		E695E96B90DD63ABEAB9E072 /* MarioEnvironmentScrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarioEnvironmentScrollView.swift; sourceTree = "<group>"; };
+		E7AD6A2306A3C776268DB833 /* mario-environment.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "mario-environment.png"; sourceTree = "<group>"; };
 		E7B74A3C41A3BE484FC5CC1F /* NotchShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchShape.swift; sourceTree = "<group>"; };
+		E7D3D71E5C7714B5CCFC639E /* MediaRemoteNowPlayingProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaRemoteNowPlayingProvider.swift; sourceTree = "<group>"; };
 		EB0D1C909A6AE56B52F71714 /* EventEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventEditorView.swift; sourceTree = "<group>"; };
 		F56DFF28FBA42EF2A1907EEC /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -104,6 +128,9 @@
 		070D770944CFF1D2FF040AA6 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				27511276F098B6913A26EA62 /* mario-environment-expanded.png */,
+				E7AD6A2306A3C776268DB833 /* mario-environment.png */,
+				5348D4C224D545C9BBF2FBE9 /* mario-run.gif */,
 				41DBA6825DBDE290047B3BB1 /* Fonts */,
 			);
 			path = Resources;
@@ -114,7 +141,10 @@
 			children = (
 				1B54B27BDD5BC2B06C1D7681 /* BrowserNowPlayingProvider.swift */,
 				839777AD724B2C9E2D8ECF4A /* EventManager.swift */,
+				3F4FC930A4F1532F37A0AADC /* FocusModeService.swift */,
 				51B6F6C3A1E0C81D076ECBF0 /* MediaKeyController.swift */,
+				6737B4FA66A6CEDB12B6DA0B /* MediaRemoteNotificationObserver.swift */,
+				E7D3D71E5C7714B5CCFC639E /* MediaRemoteNowPlayingProvider.swift */,
 				0F49FFFBD7001DDE38BB214E /* NotchGeometry.swift */,
 				F56DFF28FBA42EF2A1907EEC /* NotificationService.swift */,
 				0158785D6022022DA57A2F9B /* NowPlayingProviders.swift */,
@@ -195,16 +225,21 @@
 		CC0DBE4CF74899B77D677932 /* Notch */ = {
 			isa = PBXGroup;
 			children = (
+				7A5C9D82A938DE59DC9CBA67 /* AnimatedMarioView.swift */,
 				1AB79F8908FDF7F286B686FE /* CalendarCellView.swift */,
 				1F87F40042CB502619A6DE55 /* CollapsedLiveActivityView.swift */,
 				ADDC8295DD4208765C931726 /* DottedBackgroundView.swift */,
 				5137602E78F477A23816E0C5 /* DualMonthView.swift */,
 				B1C06B2AB897B13A6AE7B81B /* DynamicIslandContainer.swift */,
 				9E40D903DEBF573378D3B6C0 /* ExpandedNotchHeaderBand.swift */,
+				410052A15E242B2263A010E5 /* FocusModeCollapsedView.swift */,
+				6A7DC7421B55575B9F13F8B8 /* FocusModePanelView.swift */,
 				4D9D3F9BD9E981204AFD5E24 /* HeroDateView.swift */,
+				E695E96B90DD63ABEAB9E072 /* MarioEnvironmentScrollView.swift */,
 				4EB42775DC8E1D3F98CA0F37 /* MonthGridView.swift */,
 				3DC2194CA7630C3564FB372D /* MusicPlayerBackgroundView.swift */,
 				8BC72D625305717FA79EBA36 /* NotchHoverTracker.swift */,
+				47C4C9D266A4F65478F3A6C8 /* NotchPanelButton.swift */,
 				E7B74A3C41A3BE484FC5CC1F /* NotchShape.swift */,
 				982D23A9AF1CFDDFA8E3DB70 /* NotchView.swift */,
 				4DA92002A2387DE25B249EC1 /* NowPlayingMiniPlayerView.swift */,
@@ -244,6 +279,7 @@
 				7A8BC5373CC1DB09742981AC /* Color+Hex.swift */,
 				3D1B67F23932780B4DEE2F1E /* DesignTokens.swift */,
 				30A629B0BE5B8EB971A5C1A8 /* FontRegistration.swift */,
+				9ABCF4E74767E35EC60645C3 /* NotchAnimations.swift */,
 			);
 			path = Theme;
 			sourceTree = "<group>";
@@ -310,6 +346,9 @@
 				D5C5D3B201CD802FA329629F /* GeistMono-Medium.otf in Resources */,
 				1BF90919F9F3E838770FAF92 /* GeistMono-Regular.otf in Resources */,
 				EEC832E8318D3FF9B4FBC86C /* GeistPixel-Square.otf in Resources */,
+				05854ED16583BC26ABB9E701 /* mario-environment-expanded.png in Resources */,
+				2B6CF971AB324DB83B49D29F /* mario-environment.png in Resources */,
+				21BC9D459A5C57ED7A7CD21F /* mario-run.gif in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -320,6 +359,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				770633EA17CD8576BDF3CABD /* AnimatedMarioView.swift in Sources */,
 				9D9BBB1773C9CF2BF411007E /* BrowserNowPlayingProvider.swift in Sources */,
 				92705BED00A35275E4BDC049 /* CalendarCellView.swift in Sources */,
 				CFEF3E34C3B9C84A211ED076 /* CalendarEvent.swift in Sources */,
@@ -339,15 +379,23 @@
 				3654DF5E78C5CCABB2370115 /* EventEditorView.swift in Sources */,
 				584A2FA577F7A4F8AE58228D /* EventManager.swift in Sources */,
 				576D0BEC9CDD399A9483F272 /* ExpandedNotchHeaderBand.swift in Sources */,
+				519BCA498718390AD0CF06C5 /* FocusModeCollapsedView.swift in Sources */,
+				AB654C1A7A583D5CCF954DAA /* FocusModePanelView.swift in Sources */,
+				271F62CE79776C3FDFCD019D /* FocusModeService.swift in Sources */,
 				1F3AA8E682C6ED68FC5E6CBC /* FontRegistration.swift in Sources */,
 				FBB56B92EAA2B3E094C20926 /* HeroDateView.swift in Sources */,
+				200691AE1E2BBF6AE00020A5 /* MarioEnvironmentScrollView.swift in Sources */,
 				FB285A6E0C179D68E3829654 /* MediaKeyController.swift in Sources */,
+				25AED4B4A3A68F548445AC27 /* MediaRemoteNotificationObserver.swift in Sources */,
+				787AA547EF5B38DD7C1AA853 /* MediaRemoteNowPlayingProvider.swift in Sources */,
 				00CCBF5746614A4F13785B4E /* MonthGridView.swift in Sources */,
 				3264FF99213E903049AA1837 /* MonthView.swift in Sources */,
 				3E0F96800A3BEBF134821BC0 /* MusicPlayerBackgroundView.swift in Sources */,
 				48289CDCDD0C28E2D773882E /* NativeMonthCalendarView.swift in Sources */,
+				C6212139E28F4672A9852ACF /* NotchAnimations.swift in Sources */,
 				DC29BC40F5398B7BB7EA7B8A /* NotchGeometry.swift in Sources */,
 				D2272D08413C4A61EFFB2D7A /* NotchHoverTracker.swift in Sources */,
+				E7581BD350854A4621755CDE /* NotchPanelButton.swift in Sources */,
 				39C720FD4478CCF491013CF8 /* NotchShape.swift in Sources */,
 				0D76AF59E0FCFF8BFE31CC09 /* NotchView.swift in Sources */,
 				8076EF32DA86F0BD9FC95A24 /* NotchViewModel.swift in Sources */,
@@ -382,7 +430,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				OTHER_LDFLAGS = "$(inherited) -framework MediaPlayer";
+				OTHER_LDFLAGS = "$(inherited)";
 				PRODUCT_BUNDLE_IDENTIFIER = com.calendarnotch.app;
 				SDKROOT = macosx;
 			};
@@ -467,7 +515,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				OTHER_LDFLAGS = "$(inherited) -framework MediaPlayer";
+				OTHER_LDFLAGS = "$(inherited)";
 				PRODUCT_BUNDLE_IDENTIFIER = com.calendarnotch.app;
 				SDKROOT = macosx;
 			};

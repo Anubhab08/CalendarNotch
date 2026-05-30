@@ -2,6 +2,65 @@ import Foundation
 import Combine
 import SwiftUI
 
+enum FocusControlKind: Equatable {
+    case duration(Int)
+    case startStop
+}
+
+struct FocusControlRegion: Equatable {
+    let kind: FocusControlKind
+    let frame: CGRect
+}
+
+struct FocusControlRegionsKey: PreferenceKey {
+    static var defaultValue: [FocusControlRegion] = []
+    static func reduce(value: inout [FocusControlRegion], nextValue: () -> [FocusControlRegion]) {
+        value.append(contentsOf: nextValue())
+    }
+}
+
+struct FocusPanelFrameKey: PreferenceKey {
+    static var defaultValue: CGRect = .zero
+    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
+        value = nextValue()
+    }
+}
+
+enum FocusControlHitTesting {
+    private static let chipWidth: CGFloat = 28
+    private static let chipHeight: CGFloat = 22
+    private static let chipSpacing: CGFloat = 6
+    private static let controlsRowGap: CGFloat = 8
+    private static let controlsHorizontalPadding: CGFloat = 12
+
+    static func normalizedRegions(
+        start: FocusControlRegion?,
+        panelFrame: CGRect
+    ) -> [FocusControlRegion] {
+        guard let start, case .startStop = start.kind else {
+            return start.map { [$0] } ?? []
+        }
+
+        // Panel GeometryReader often reports zero in the collapsed notch; timer column is flush left.
+        let chipRowMinX = panelFrame.width > 0
+            ? panelFrame.minX + controlsHorizontalPadding
+            : controlsHorizontalPadding
+
+        let chipRow = FocusModeService.durationOptions.enumerated().map { index, minutes in
+            FocusControlRegion(
+                kind: .duration(minutes),
+                frame: CGRect(
+                    x: chipRowMinX + CGFloat(index) * (chipWidth + chipSpacing),
+                    y: start.frame.maxY + controlsRowGap,
+                    width: chipWidth,
+                    height: chipHeight
+                )
+            )
+        }
+        return chipRow + [start]
+    }
+}
+
 @MainActor
 final class NotchViewModel: ObservableObject {
     @Published var selectedDate: Date = Date()
@@ -12,7 +71,12 @@ final class NotchViewModel: ObservableObject {
     @Published var expansionProgress: CGFloat = 0
     @Published var pillFrame: CGRect = .zero
     @Published var heroFrame: CGRect = .zero
-    @Published var isLiveActivityPlaying = false
+    var focusControlRegions: [FocusControlRegion] = []
+    var focusPanelFrame: CGRect = .zero
+    var startStopRegion: FocusControlRegion?
+    @Published var isFocusModeActive = false
+    @Published private(set) var islandMotionKind: IslandMotionKind = .none
+    @Published private(set) var islandMotionToken = 0
 
     private var hoverCollapseTask: DispatchWorkItem?
 
@@ -21,11 +85,13 @@ final class NotchViewModel: ObservableObject {
     }
 
     private var collapsedWidth: CGFloat {
-        let base = isHoverExpanded
-            ? NotchGeometry.shared.hoverExpandedWidth
-            : NotchGeometry.shared.notchWidth
-        let liveActivityBump = (phase == .collapsed && isLiveActivityPlaying) ? DesignTokens.liveActivityWidthBump : 0
-        return base + liveActivityBump
+        if isFocusModeActive {
+            return NotchGeometry.shared.focusCollapsedWidth
+        }
+        if isHoverExpanded {
+            return NotchGeometry.shared.hoverExpandedWidth
+        }
+        return NotchGeometry.shared.notchWidth
     }
 
     var visualWidth: CGFloat {
@@ -89,6 +155,11 @@ final class NotchViewModel: ObservableObject {
 
         isHovered = hovered
 
+        guard !isFocusModeActive else {
+            isHoverExpanded = false
+            return
+        }
+
         withAnimation(DesignTokens.hoverAnimation) {
             isHoverExpanded = hovered
         }
@@ -105,6 +176,8 @@ final class NotchViewModel: ObservableObject {
 
         isHoverExpanded = false
         phase = .expanding
+        islandMotionKind = .expand
+        islandMotionToken += 1
 
         withAnimation(DesignTokens.notchSpring) {
             expansionProgress = 1
@@ -117,6 +190,8 @@ final class NotchViewModel: ObservableObject {
         hoverCollapseTask?.cancel()
 
         phase = .collapsing
+        islandMotionKind = .collapse
+        islandMotionToken += 1
 
         withAnimation(DesignTokens.notchCollapseSpring) {
             expansionProgress = 0
@@ -181,5 +256,12 @@ final class NotchViewModel: ObservableObject {
 
     private func startOfMonth(for date: Date) -> Date {
         Calendar.current.date(from: Calendar.current.dateComponents([.year, .month], from: date)) ?? date
+    }
+
+    func refreshFocusControlRegions() {
+        focusControlRegions = FocusControlHitTesting.normalizedRegions(
+            start: startStopRegion,
+            panelFrame: focusPanelFrame
+        )
     }
 }

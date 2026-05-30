@@ -5,7 +5,7 @@ struct CollapsedLiveActivityView: View {
     let dayNumber: String
     let monthAbbrev: String
 
-    @State private var glowPulse = false
+    @State private var artworkMotionToken = 0
 
     var body: some View {
         VStack(spacing: 2) {
@@ -23,6 +23,7 @@ struct CollapsedLiveActivityView: View {
                     Text(dayNumber)
                         .font(DesignTokens.geistMono(14, weight: .medium))
                         .foregroundStyle(DesignTokens.textPrimary)
+                        .contentTransition(.numericText())
 
                     if state.isPlaying {
                         equalizerBars
@@ -45,13 +46,14 @@ struct CollapsedLiveActivityView: View {
                 )
                 .padding(.horizontal, 14)
                 .frame(maxWidth: .infinity)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .padding(.bottom, DesignTokens.collapsedContentBottomInset)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-        .onAppear { glowPulse = state.isPlaying }
-        .onChange(of: state.isPlaying) { _, playing in
-            glowPulse = playing
+        .animation(NotchAnimations.livePulse, value: state.isPlaying)
+        .onChange(of: state.trackID) { _, _ in
+            artworkMotionToken += 1
         }
     }
 
@@ -63,8 +65,9 @@ struct CollapsedLiveActivityView: View {
                 RoundedRectangle(cornerRadius: 5, style: .continuous)
                     .strokeBorder(DesignTokens.border.opacity(0.8), lineWidth: 0.5)
             }
-            .shadow(color: DesignTokens.accent.opacity(state.isPlaying && glowPulse ? 0.35 : 0), radius: 6)
+            .shadow(color: DesignTokens.accent.opacity(state.isPlaying ? 0.35 : 0), radius: 6)
             .opacity(state.isPlaying ? 1 : 0.75)
+            .artworkPop(trigger: artworkMotionToken)
     }
 
     @ViewBuilder
@@ -98,18 +101,9 @@ struct CollapsedLiveActivityView: View {
     private var equalizerBars: some View {
         HStack(spacing: 2) {
             ForEach(0..<3, id: \.self) { index in
-                RoundedRectangle(cornerRadius: 1, style: .continuous)
-                    .fill(DesignTokens.accent)
-                    .frame(width: 2, height: glowPulse ? 10 : 4)
-                    .animation(
-                        .easeInOut(duration: 0.45)
-                            .repeatForever(autoreverses: true)
-                            .delay(Double(index) * 0.12),
-                        value: glowPulse
-                    )
+                EqualizerBarView(phaseOffset: Double(index) * 0.12)
             }
         }
         .frame(width: 14, height: 12)
-        .onAppear { glowPulse = true }
     }
 }
